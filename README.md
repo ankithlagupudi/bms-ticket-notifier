@@ -19,8 +19,12 @@ connection returns `200`. Two fixes are built in here:
    failing" alert on the 1st and every 25th consecutive failure.
 2. **Browser-style fetch.** When `curl_cffi` is installed, requests
    impersonate Chrome's TLS fingerprint and keep session cookies
-   from a first page visit. Whether that alone passes from a
-   GitHub runner is measured by the manual `probe` workflow.
+   from a first page visit. A probe from a GitHub runner on
+   2026-12-14 returned HTTP 200 for every fetch style, including
+   plain requests, hours after plain requests got 403 that morning.
+   So blocking is intermittent per runner IP: retries ride out bad
+   windows, and loud failure covers long ones. Re-run the manual
+   `probe` workflow any time to re-check.
 
 ## Running it always-on (works with your Mac off)
 
