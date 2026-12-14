@@ -1,7 +1,7 @@
 {
   "watches": {
     "Ramayana \u2014 Hyderabad": {
-      "baseline_sent": false,
+      "baseline_sent": true,
       "dates": {
         "20261214": "NOT_OPEN",
         "20261215": "NOT_OPEN",
