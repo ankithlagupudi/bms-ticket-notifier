@@ -79,7 +79,8 @@ serialises runs, and state is committed between them.
    Repository access: only `bms-ticket-notifier`.
    Permissions: Actions → Read and write. Expiry: one year.
 2. Create a free cron-job.org account and a cronjob:
-   - URL: `https://api.github.com/repos/ankithlagupudi/bms-ticket-notifier/actions/workflows/check.yml/dispatches`
+   - URL: `https://api.github.com/repos/YOUR-USERNAME/bms-ticket-notifier/actions/workflows/check.yml/dispatches`
+     (replace YOUR-USERNAME with your GitHub username)
    - Method: POST
    - Headers: `Authorization: Bearer <TOKEN>`,
      `Accept: application/vnd.github+json`,
