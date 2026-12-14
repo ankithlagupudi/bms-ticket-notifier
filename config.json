@@ -1,14 +1,6 @@
 {
   "watches": [
     {
-      "name": "Ramayana — Hyderabad",
-      "url": "https://in.bookmyshow.com/movies/hyderabad/ramayana/buytickets/ET00523251",
-      "theatres": ["ALLU"],
-      "languages": ["HINDI", "TELUGU"],
-      "times": [],
-      "dates": []
-    },
-    {
       "name": "Dune: Part Three Dolby Cinema 2D — Hyderabad (ALLU)",
       "url": "https://in.bookmyshow.com/movies/hyderabad/dune-part-three-dolby-cinema-2d/buytickets/ET00526401",
       "theatres": ["ALLU"],
