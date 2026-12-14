@@ -65,6 +65,33 @@ remember previous dates and shows between runs.
    seed the baseline. You get one "Watching …" push, then silence
    until booking opens.
 
+### Reliable triggering (external pinger)
+
+GitHub cron is best-effort. In this repo the old ten-minute schedule
+actually ran every eight to sixteen hours, and the new five-minute
+schedule produced no automatic run in its first hour. So an external
+timer triggers the workflow instead, and the GitHub schedule stays
+as a backup. Duplicate triggers are safe: the concurrency group
+serialises runs, and state is committed between them.
+
+1. Create a fine-grained GitHub token: Settings → Developer
+   settings → Personal access tokens → Fine-grained tokens.
+   Repository access: only `bms-ticket-notifier`.
+   Permissions: Actions → Read and write. Expiry: one year.
+2. Create a free cron-job.org account and a cronjob:
+   - URL: `https://api.github.com/repos/ankithlagupudi/bms-ticket-notifier/actions/workflows/check.yml/dispatches`
+   - Method: POST
+   - Headers: `Authorization: Bearer <TOKEN>`,
+     `Accept: application/vnd.github+json`,
+     `Content-Type: application/json`
+   - Body: `{"ref":"main"}`
+   - Schedule: every five minutes
+3. Runs then appear in the Actions tab every five minutes as
+   `workflow_dispatch` events started by the timer.
+
+Never paste the token into chat or commit it. If it ever leaks,
+revoke it in GitHub settings and issue a new one.
+
 ### Adding a movie
 
 Edit `config.json`, one entry per watch:
