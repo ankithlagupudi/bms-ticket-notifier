@@ -1,5 +1,14 @@
 {
   "watches": {
+    "Avengers: Doomsday HDR by Barco \u2014 AMB Gachibowli": {
+      "baseline_sent": true,
+      "dates": {
+        "20261222": "NOT_OPEN",
+        "20261223": "NOT_OPEN"
+      },
+      "failures": 0,
+      "shows": {}
+    },
     "Dune: Part Three Dolby Cinema 2D \u2014 Hyderabad (ALLU)": {
       "baseline_sent": true,
       "dates": {
