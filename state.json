@@ -1,5 +1,16 @@
 {
   "watches": {
+    "Dune: Part Three \u2014 Hyderabad (ALLU Dolby)": {
+      "baseline_sent": true,
+      "dates": {
+        "20261221": "AVAILABLE",
+        "20261222": "AVAILABLE",
+        "20261223": "AVAILABLE",
+        "20261224": "AVAILABLE"
+      },
+      "failures": 0,
+      "shows": {}
+    },
     "Ramayana \u2014 Hyderabad": {
       "baseline_sent": true,
       "dates": {
