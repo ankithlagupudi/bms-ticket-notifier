@@ -1,5 +1,14 @@
 {
   "watches": {
+    "Dune: Part Three Dolby Cinema 2D \u2014 Hyderabad (ALLU)": {
+      "baseline_sent": true,
+      "dates": {
+        "20261221": "NOT_OPEN",
+        "20261222": "NOT_OPEN"
+      },
+      "failures": 0,
+      "shows": {}
+    },
     "Ramayana \u2014 Hyderabad": {
       "baseline_sent": true,
       "dates": {
