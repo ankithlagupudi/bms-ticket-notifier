@@ -1,69 +1,104 @@
-# BMS Ticket Notifier
+# Track Movie Tickets
 
-Automatically monitors [BookMyShow](https://in.bookmyshow.com) for ticket availability and sends you an email alert when something changes.
+Watches BookMyShow and pushes an alert the moment booking opens for
+your movie — a Telegram or ntfy push, not email.
 
-Runs every n minutes via GitHub Actions. (You can set it via cron jobs, tho GH Actions doesn't kick in accurately)
+## Why the old version missed alerts
 
-## How It Works
+The old `bms-ticket-notifier` ran on GitHub Actions and got
+`HTTP 403` from BookMyShow on every date, then exited with success.
+Runs stayed green, no alert was sent, and `state.json` in that repo
+still holds stale November dates.
 
-1. Fetches showtimes from the BookMyShow API for a given movie URL
-2. Compares results with the previous check (stored in `bms_state.json`)
-3. Sends an HTML email via [Resend](https://resend.com) if anything changed (new shows, dates opening, availability updates)
+Root cause: BookMyShow sits behind Cloudflare bot protection and
+blocks GitHub-hosted (datacenter) IPs. The same request from a home
+connection returns `200`. Two fixes are built in here:
 
-## Setup
+1. **Fail loudly.** A blocked fetch retries with backoff, exits
+   non-zero (red run), preserves state, and pushes a "watcher
+   failing" alert on the 1st and every 25th consecutive failure.
+2. **Browser-style fetch.** When `curl_cffi` is installed, requests
+   impersonate Chrome's TLS fingerprint and keep session cookies
+   from a first page visit. Whether that alone passes from a
+   GitHub runner is measured by the manual `probe` workflow.
 
-### 1. Fork this repository
+## Running it always-on (works with your Mac off)
 
-### 2. Set GitHub Secrets
+GitHub Actions every 5 minutes via `.github/workflows/check.yml`.
 
-Go to **Settings → Secrets and variables → Actions** and add:
+**Keep the repository public.** Actions minutes are free and
+unlimited for public repositories. Private repositories burn the
+monthly minute quota — that is the quota you ran out of.
 
-| Secret | Description |
-|--------|-------------|
-| `RESEND_API_KEY` | API key from [resend.com](https://resend.com) |
-| `RESEND_FROM_EMAIL` | Email address to send notifications (use your own domain email or anything@resend.dev) |
-| `RESEND_TO_EMAIL` | Email address to receive notifications |
+State (`state.json`) is committed back by the workflow, so checks
+remember previous dates and shows between runs.
 
-### 3. Set GitHub Variables
+### Setup
 
-Go to **Settings → Secrets and variables → Actions → Variables** and add:
+1. Push this folder to a new **public** GitHub repository.
+2. Actions → `Probe BMS blocking (manual)` → Run workflow.
+   - If line 3 or 4 shows `HTTP 200`, the scheduled checker will work.
+   - If all lines show `403`, add a residential proxy secret
+     `BMS_PROXY` (e.g. `http://user:pass@host:port` from a
+     pay-as-you-go provider; this watcher uses only a few MB/month),
+     or use the home-device option below.
+3. Add secrets under Settings → Secrets and variables → Actions:
 
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `BMS_URL` | BookMyShow ticket page URL | `https://in.bookmyshow.com/movies/chennai/.../ET00123456` |
-| `BMS_DATES` | Dates to monitor (YYYYMMDD, comma-separated). Leave empty to auto-detect from URL. | `20260318,20260319` |
-| `BMS_THEATRE` | Filter by theatre name (substring match, comma-separated) | `PVR,IMAX` |
-| `BMS_TIME` | Filter by time period (comma-separated) | `evening,night` |
+   | Secret | Needed for |
+   |---|---|
+   | `TELEGRAM_BOT_TOKEN` | Telegram pushes |
+   | `TELEGRAM_CHAT_ID` | Telegram pushes |
+   | `NTFY_TOPIC` | ntfy pushes (optional, no account) |
+   | `BMS_PROXY` | Only if the probe shows 403 everywhere |
 
-**Time periods:** `morning` (6–12), `afternoon` (12–16), `evening` (16–19), `night` (19–24)
+   Telegram: message `@BotFather` → `/newbot` → copy the token.
+   Then message your new bot once, open
+   `https://api.telegram.org/bot<TOKEN>/getUpdates`, and copy
+   `chat.id` from the result.
+   ntfy alternative: install the ntfy app, pick any private topic
+   name, put it in `NTFY_TOPIC`, and subscribe to that topic.
+4. Trigger `BMS Ticket Watcher` once manually (Run workflow) to
+   seed the baseline. You get one "Watching …" push, then silence
+   until booking opens.
 
-### 4. Trigger the workflow
+### Adding a movie
 
-Go to **Actions → BMS Ticket Checker** and click **Run workflow**, or wait for it to run automatically every 30 minutes.
+Edit `config.json`, one entry per watch:
 
-## Local Usage
-
-Requires Python 3.14+ and [uv](https://docs.astral.sh/uv/).
-
-```bash
-uv sync --frozen
-
-export BMS_URL="https://in.bookmyshow.com/movies/chennai/.../ET00123456"
-export BMS_DATES="20260318,20260319"
-export BMS_THEATRE="PVR"
-export BMS_TIME="evening,night"
-export RESEND_API_KEY="re_..."
-export RESEND_TO_EMAIL="you@example.com"
-export RESEND_TO_EMAIL="python@resend.dev"
-
-uv run main.py
+```json
+{"name": "Movie — City", "url": "https://in.bookmyshow.com/movies/<city>/<slug>/buytickets/ETxxxxxxxx",
+ "theatres": ["PVR"], "languages": ["HINDI"], "times": ["evening", "night"], "dates": []}
 ```
 
-## Notifications
+Empty `dates` means auto-detect: the next ~7 days from BookMyShow,
+alerting when a greyed-out date opens. Filters are optional;
+empty means no filtering.
 
-You'll receive an email when:
-- A new showtime is added
-- A date opens for booking
-- Seat availability changes (e.g. sold out → available)
+## Home-device option (no cloud IP problem at all)
 
-Emails show a summary of what changed and the current status of all monitored shows, grouped by theatre.
+Any always-on device on your home connection passes the bot wall
+with plain stdlib Python — no proxy, no minutes:
+
+- Spare Android phone: Termux → `pkg install python` →
+  `crontab -e` → `*/5 * * * * cd ~/track && python3 main.py >> log.txt 2>&1`
+- Raspberry Pi / old laptop: same crontab line, plus secrets in
+  the environment or a local `.env` file read by your shell profile.
+
+`BMS_STATE` / `BMS_CONFIG` env vars can point at other files.
+
+## What alerts look like
+
+- `DATE OPENED: 20261215 (BOOKABLE)` — the main signal.
+- `NEW SHOW: <theatre> <time> …` and `BACK ON SALE:` for flips.
+- One baseline push at first run. No email, no per-check spam.
+
+## Local run and tests
+
+```bash
+python3 main.py                       # uses urllib; curl_cffi optional
+pip install -r requirements.txt       # enables Chrome impersonation
+python3 -m unittest discover -s tests
+```
+
+Exit codes: `0` ok · `2` config error · `3` every watch blocked ·
+`4` change found but all notify channels failed.

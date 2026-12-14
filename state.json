@@ -1,0 +1,18 @@
+{
+  "watches": {
+    "Ramayana \u2014 Hyderabad": {
+      "baseline_sent": false,
+      "dates": {
+        "20261214": "NOT_OPEN",
+        "20261215": "NOT_OPEN",
+        "20261216": "NOT_OPEN",
+        "20261217": "NOT_OPEN",
+        "20261218": "NOT_OPEN",
+        "20261219": "NOT_OPEN",
+        "20261220": "NOT_OPEN"
+      },
+      "failures": 0,
+      "shows": {}
+    }
+  }
+}

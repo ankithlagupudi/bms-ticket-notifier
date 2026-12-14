@@ -1,0 +1,54 @@
+name: Probe BMS blocking (manual)
+
+# Diagnostic only: shows which fetch style, if any, gets HTTP 200
+# from a GitHub-hosted runner. Dispatch manually from the Actions tab.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "curl-cffi>=0.7" requests
+      - env:
+          BMS_PROXY: ${{ secrets.BMS_PROXY }}
+        run: |
+          cat > /tmp/probe.py <<'PY'
+          import os, urllib.parse
+          API = "https://in.bookmyshow.com/api/movies-data/v4/showtimes-by-event/primary-dynamic"
+          PAGE = "https://in.bookmyshow.com/movies/hyderabad/buytickets/ET00523251/"
+          H = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
+               "Accept": "application/json, text/plain, */*", "Accept-Language": "en-US,en;q=0.9",
+               "Referer": PAGE, "sec-ch-ua": '"Chromium";v="145", "Not:A-Brand";v="99"',
+               "sec-ch-ua-mobile": "?0", "sec-ch-ua-platform": '"macOS"',
+               "x-app-code": "WEB", "x-region-code": "HYD",
+               "x-region-slug": "hyderabad", "x-geohash": "tep",
+               "x-latitude": "17.385", "x-longitude": "78.487",
+               "x-location-selection": "manual", "x-lsid": ""}
+          P = {"eventCode": "ET00523251", "dateCode": "", "isDesktop": "true",
+               "regionCode": "HYD", "lat": "17.385", "lon": "78.487"}
+          PROXY = os.getenv("BMS_PROXY", "")
+          KW = {"proxies": {"http": PROXY, "https": PROXY}} if PROXY else {}
+
+          def show(label, fn):
+              try:
+                  print(f"{label}: HTTP {fn()}")
+              except Exception as e:
+                  print(f"{label}: ERROR {type(e).__name__}: {e}")
+
+          import requests
+          show("1 requests direct      ", lambda: requests.get(API, headers=H, params=P, timeout=20, **KW).status_code)
+          s = requests.Session(); s.get(PAGE, timeout=20, **KW)
+          show("2 requests page-first  ", lambda: s.get(API, headers=H, params=P, timeout=20, **KW).status_code)
+          from curl_cffi import requests as cc
+          show("3 curl_cffi direct     ", lambda: cc.get(API, headers=H, params=P, timeout=20, impersonate="chrome", **KW).status_code)
+          s2 = cc.Session(); s2.get(PAGE, timeout=20, impersonate="chrome", **KW)
+          show("4 curl_cffi page-first ", lambda: s2.get(API, headers=H, params=P, timeout=20, impersonate="chrome", **KW).status_code)
+          print("proxy set:" , bool(PROXY))
+          PY
+          python3 /tmp/probe.py
