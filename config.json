@@ -7,6 +7,16 @@
       "languages": ["HINDI", "TELUGU"],
       "times": [],
       "dates": []
+    },
+    {
+      "name": "Dune: Part Three — Hyderabad (ALLU Dolby)",
+      "url": "https://in.bookmyshow.com/movies/hyderabad/dune-part-three/buytickets/ET00491771",
+      "theatres": ["ALLU"],
+      "languages": [],
+      "formats": ["DOLBY", "ATMOS"],
+      "times": [],
+      "dates": [],
+      "from_date": "20261221"
     }
   ]
 }

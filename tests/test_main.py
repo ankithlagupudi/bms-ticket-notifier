@@ -115,6 +115,39 @@ class TestRunWatch(unittest.TestCase):
         self.assertIn("Watching", send.calls[0][1])
 
 
+class TestFormatsAndFromDate(unittest.TestCase):
+    SHOW = {"venue_name": "ALLU Cinemas: Kokapet",
+            "screen_attr": "LASER 4K ATMOS", "date_code": "20261221",
+            "time_code": "1645", "categories": []}
+
+    def test_format_filter_matches_screen_attr(self):
+        self.assertEqual(m.filter_shows([self.SHOW],
+                                        {"formats": ["DOLBY"]}), [])
+        self.assertEqual(m.filter_shows([self.SHOW],
+                                        {"formats": ["DOLBY", "ATMOS"]}),
+                         [self.SHOW])
+
+    def test_from_date_excludes_earlier_shows(self):
+        self.assertEqual(m.filter_shows([self.SHOW],
+                                        {"from_date": "20261222"}), [])
+
+    def test_run_watch_never_fetches_before_from_date(self):
+        watch = dict(WATCH, from_date="20261221")
+        old = {"dates": {"20261220": "NOT_OPEN",
+                         "20261221": "NOT_OPEN"},
+               "shows": {}, "failures": 0, "baseline_sent": True}
+        routes = {"": discovery_payload(
+            [("20261220", "date-selected"),
+             ("20261221", "date-selected")]),
+            "20261221": shows_payload("20261221")}
+        entry, out = m.run_watch(
+            watch, FakeSession(), json.loads(json.dumps(old)),
+            fetch=router(routes), send=Recorder())
+        self.assertEqual(entry["dates"], {"20261221": "BOOKABLE"})
+        self.assertTrue(all(k.split("|")[2] == "20261221"
+                            for k in entry["shows"]))
+
+
 class TestLiveFixture(unittest.TestCase):
     def test_captured_payload_dates_are_not_open(self):
         data = json.loads((Path(__file__).parent / "fixtures"

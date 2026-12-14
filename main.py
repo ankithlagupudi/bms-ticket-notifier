@@ -283,12 +283,18 @@ def filter_shows(shows, watch):
     kws = [k.lower() for k in watch.get("theatres", []) if k]
     langs = [l.upper() for l in watch.get("languages", []) if l]
     periods = [p.lower() for p in watch.get("times", []) if p]
+    fmts = [f.upper() for f in watch.get("formats", []) if f]
+    from_date = str(watch.get("from_date", "") or "")
     dates = set(watch.get("dates", []))
     out = []
     for s in shows:
         if kws and not any(k in s["venue_name"].lower() for k in kws):
             continue
         if langs and not any(l in s["screen_attr"].upper() for l in langs):
+            continue
+        if fmts and not any(f in s["screen_attr"].upper() for f in fmts):
+            continue
+        if from_date and s["date_code"] and s["date_code"] < from_date:
             continue
         if dates and s["date_code"] and s["date_code"] not in dates:
             continue
@@ -445,6 +451,10 @@ def run_watch(watch, session, old_entry, fetch=fetch_json,
 
     dates_map = {d["date_code"]: d["status"]
                  for d in parse_dates(discovery)} if discovery else {}
+    from_date = str(watch.get("from_date", "") or "")
+    if from_date:
+        dates_map = {k: v for k, v in dates_map.items() if k >= from_date}
+        pinned = [d for d in pinned if d >= from_date]
     show_dates = pinned or [c for c, s in dates_map.items()
                             if s != "NOT_OPEN"]
     shows, failed_dates = [], set()

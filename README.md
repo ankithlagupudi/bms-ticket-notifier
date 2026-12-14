@@ -71,8 +71,13 @@ Edit `config.json`, one entry per watch:
 
 ```json
 {"name": "Movie — City", "url": "https://in.bookmyshow.com/movies/<city>/<slug>/buytickets/ETxxxxxxxx",
- "theatres": ["PVR"], "languages": ["HINDI"], "times": ["evening", "night"], "dates": []}
+ "theatres": ["PVR"], "languages": ["HINDI"], "times": ["evening", "night"], "dates": [],
+ "formats": ["DOLBY"], "from_date": "20261221"}
 ```
+
+`formats` matches substrings of the screen attribute (for example
+`LASER 4K ATMOS` at ALLU Cinemas), and `from_date` (YYYYMMDD) ignores
+every date before it. Both filters are optional.
 
 Empty `dates` means auto-detect: the next ~7 days from BookMyShow,
 alerting when a greyed-out date opens. Filters are optional;
