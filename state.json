@@ -82,6 +82,38 @@
           "time": "11:10 PM",
           "venue": "ALLU Cinemas: Kokapet"
         },
+        "ALUC|8040|20261222|DIRECTOR CHOICE": {
+          "cat": "DIRECTOR CHOICE",
+          "date": "20261222",
+          "price": "350.00",
+          "status": "0",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8040|20261222|GOLD": {
+          "cat": "GOLD",
+          "date": "20261222",
+          "price": "295.00",
+          "status": "2",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8040|20261222|GOLD.": {
+          "cat": "GOLD.",
+          "date": "20261222",
+          "price": "295.00",
+          "status": "3",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8040|20261222|PLATINUM": {
+          "cat": "PLATINUM",
+          "date": "20261222",
+          "price": "350.00",
+          "status": "0",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
         "ALUC|8043|20261222|DIRECTOR CHOICE": {
           "cat": "DIRECTOR CHOICE",
           "date": "20261222",
@@ -112,6 +144,38 @@
           "price": "350.00",
           "status": "0",
           "time": "11:10 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8045|20261223|DIRECTOR CHOICE": {
+          "cat": "DIRECTOR CHOICE",
+          "date": "20261223",
+          "price": "350.00",
+          "status": "0",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8045|20261223|GOLD": {
+          "cat": "GOLD",
+          "date": "20261223",
+          "price": "295.00",
+          "status": "0",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8045|20261223|GOLD.": {
+          "cat": "GOLD.",
+          "date": "20261223",
+          "price": "295.00",
+          "status": "3",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8045|20261223|PLATINUM": {
+          "cat": "PLATINUM",
+          "date": "20261223",
+          "price": "350.00",
+          "status": "0",
+          "time": "12:55 PM",
           "venue": "ALLU Cinemas: Kokapet"
         },
         "ALUC|8048|20261223|DIRECTOR CHOICE": {
@@ -184,6 +248,70 @@
         "ALUC|8035|20261221|PLATINUM": {
           "cat": "PLATINUM",
           "date": "20261221",
+          "price": "350.00",
+          "status": "0",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8040|20261222|DIRECTOR CHOICE": {
+          "cat": "DIRECTOR CHOICE",
+          "date": "20261222",
+          "price": "350.00",
+          "status": "0",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8040|20261222|GOLD": {
+          "cat": "GOLD",
+          "date": "20261222",
+          "price": "295.00",
+          "status": "2",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8040|20261222|GOLD.": {
+          "cat": "GOLD.",
+          "date": "20261222",
+          "price": "295.00",
+          "status": "3",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8040|20261222|PLATINUM": {
+          "cat": "PLATINUM",
+          "date": "20261222",
+          "price": "350.00",
+          "status": "0",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8045|20261223|DIRECTOR CHOICE": {
+          "cat": "DIRECTOR CHOICE",
+          "date": "20261223",
+          "price": "350.00",
+          "status": "0",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8045|20261223|GOLD": {
+          "cat": "GOLD",
+          "date": "20261223",
+          "price": "295.00",
+          "status": "0",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8045|20261223|GOLD.": {
+          "cat": "GOLD.",
+          "date": "20261223",
+          "price": "295.00",
+          "status": "3",
+          "time": "12:55 PM",
+          "venue": "ALLU Cinemas: Kokapet"
+        },
+        "ALUC|8045|20261223|PLATINUM": {
+          "cat": "PLATINUM",
+          "date": "20261223",
           "price": "350.00",
           "status": "0",
           "time": "12:55 PM",
