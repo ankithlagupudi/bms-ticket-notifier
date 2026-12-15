@@ -14,7 +14,8 @@
       "dates": {
         "20261221": "AVAILABLE",
         "20261222": "AVAILABLE",
-        "20261223": "AVAILABLE"
+        "20261223": "AVAILABLE",
+        "20261224": "NOT_OPEN"
       },
       "failures": 0,
       "shows": {
@@ -30,7 +31,7 @@
           "cat": "GOLD",
           "date": "20261221",
           "price": "295.00",
-          "status": "3",
+          "status": "2",
           "time": "11:10 PM",
           "venue": "ALLU Cinemas: Kokapet"
         },
