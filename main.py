@@ -44,7 +44,8 @@ AVAIL = {"0": "SOLD OUT", "1": "ALMOST FULL", "2": "FILLING FAST",
 DATE_STYLE = {"date-selected": "BOOKABLE", "date-disabled": "NOT_OPEN",
               "date-default": "AVAILABLE"}
 TIME_PERIODS = {"morning": (600, 1200), "afternoon": (1200, 1600),
-                "evening": (1600, 1900), "night": (1900, 2400)}
+                "evening": (1600, 1900), "night": (1900, 2400),
+                "before9pm": (0, 2100)}
 # slug -> (regionCode, slug, lat, lon, geohash)
 REGION_MAP = {
     "chennai":    ("CHEN",   "chennai",    "13.056", "80.206", "tf3"),

@@ -115,6 +115,16 @@
           "venue": "ALLU Cinemas: Kokapet"
         }
       }
+    },
+    "Dune: Part Three Dolby Cinema 2D \u2014 Hyderabad (ALLU) BEFORE 9 PM": {
+      "baseline_sent": true,
+      "dates": {
+        "20261221": "AVAILABLE",
+        "20261222": "AVAILABLE",
+        "20261223": "AVAILABLE"
+      },
+      "failures": 0,
+      "shows": {}
     }
   }
 }

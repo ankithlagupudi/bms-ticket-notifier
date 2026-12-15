@@ -131,6 +131,15 @@ class TestFormatsAndFromDate(unittest.TestCase):
         self.assertEqual(m.filter_shows([self.SHOW],
                                         {"from_date": "20261222"}), [])
 
+    def test_before9pm_filter_keeps_earlier_shows_only(self):
+        watch = {"times": ["before9pm"]}
+        for code in ("0930", "1930", "2059"):
+            show = dict(self.SHOW, time_code=code)
+            self.assertEqual(m.filter_shows([show], watch), [show])
+        for code in ("2100", "2310"):
+            show = dict(self.SHOW, time_code=code)
+            self.assertEqual(m.filter_shows([show], watch), [])
+
     def test_run_watch_never_fetches_before_from_date(self):
         watch = dict(WATCH, from_date="20261221")
         old = {"dates": {"20261220": "NOT_OPEN",
