@@ -6,7 +6,7 @@
         "20261222": "NOT_OPEN",
         "20261223": "NOT_OPEN"
       },
-      "failures": 0,
+      "failures": 1,
       "shows": {}
     },
     "Dune: Part Three Dolby Cinema 2D \u2014 Hyderabad (ALLU)": {
@@ -16,7 +16,7 @@
         "20261222": "AVAILABLE",
         "20261223": "AVAILABLE"
       },
-      "failures": 0,
+      "failures": 1,
       "shows": {
         "ALUC|8035|20261221|DIRECTOR CHOICE": {
           "cat": "DIRECTOR CHOICE",
@@ -219,7 +219,7 @@
         "20261222": "AVAILABLE",
         "20261223": "AVAILABLE"
       },
-      "failures": 0,
+      "failures": 1,
       "shows": {
         "ALUC|8035|20261221|DIRECTOR CHOICE": {
           "cat": "DIRECTOR CHOICE",
