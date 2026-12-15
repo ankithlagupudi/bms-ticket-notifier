@@ -94,7 +94,7 @@
           "cat": "GOLD",
           "date": "20261222",
           "price": "295.00",
-          "status": "2",
+          "status": "3",
           "time": "12:55 PM",
           "venue": "ALLU Cinemas: Kokapet"
         },
@@ -158,7 +158,7 @@
           "cat": "GOLD",
           "date": "20261223",
           "price": "295.00",
-          "status": "0",
+          "status": "3",
           "time": "12:55 PM",
           "venue": "ALLU Cinemas: Kokapet"
         },
@@ -265,7 +265,7 @@
           "cat": "GOLD",
           "date": "20261222",
           "price": "295.00",
-          "status": "2",
+          "status": "3",
           "time": "12:55 PM",
           "venue": "ALLU Cinemas: Kokapet"
         },
@@ -297,7 +297,7 @@
           "cat": "GOLD",
           "date": "20261223",
           "price": "295.00",
-          "status": "0",
+          "status": "3",
           "time": "12:55 PM",
           "venue": "ALLU Cinemas: Kokapet"
         },
