@@ -157,6 +157,30 @@ class TestFormatsAndFromDate(unittest.TestCase):
                             for k in entry["shows"]))
 
 
+class StubSession:
+    def __init__(self):
+        self.calls = []
+        self._cache = {}
+
+    def get(self, url, headers=None, params=None):
+        self.calls.append(dict(params or {}))
+        return 200, b'{"data": {}}'
+
+
+class TestFetchCache(unittest.TestCase):
+    def test_fetch_json_reuses_payload_within_session(self):
+        session = StubSession()
+        region = ("HYD", "hyderabad", "17.385", "78.487", "tep")
+        first = m.fetch_json(session, region, "ET1", "20261221",
+                             "hyderabad", "hyderabad")
+        second = m.fetch_json(session, region, "ET1", "20261221",
+                              "hyderabad", "hyderabad")
+        m.fetch_json(session, region, "ET1", "", "hyderabad", "hyderabad")
+        self.assertEqual(first, {"data": {}})
+        self.assertEqual(second, first)
+        self.assertEqual(len(session.calls), 2)
+
+
 class TestLiveFixture(unittest.TestCase):
     def test_captured_payload_dates_are_not_open(self):
         data = json.loads((Path(__file__).parent / "fixtures"

@@ -120,6 +120,8 @@ class Session:
         self._cj = None
         self._opener = None
         self._cc = None
+        self._cache = {}
+        self._warmed = set()
         try:
             from curl_cffi import requests as cc_requests
             self._cc = cc_requests.Session()
@@ -164,6 +166,9 @@ class Session:
     def warm_up(self, page_url, headers):
         """Best-effort page visit to collect cookies. Status ignored:
         the API call that follows is the real test."""
+        if page_url in self._warmed:
+            return
+        self._warmed.add(page_url)
         plain = {k: v for k, v in headers.items() if not k.startswith("x-")}
         try:
             self.get(page_url, headers=plain)
@@ -184,6 +189,10 @@ def fetch_json(session, region, event, date_code, slug, referer_slug):
               "isDesktop": "true", "regionCode": region_code,
               "xLocationShared": "false", "memberId": "", "lsId": "",
               "subCode": "", "lat": lat, "lon": lon}
+    cache = getattr(session, "_cache", None)
+    key = (event, date_code or "")
+    if cache is not None and key in cache:
+        return cache[key]
     last = None
     for attempt in range(len(RETRY_WAITS) + 1):
         try:
@@ -194,7 +203,10 @@ def fetch_json(session, region, event, date_code, slug, referer_slug):
             status, body = e.status, b""
         if status == 200:
             try:
-                return json.loads(body.decode("utf-8", "replace"))
+                data = json.loads(body.decode("utf-8", "replace"))
+                if cache is not None:
+                    cache[key] = data
+                return data
             except (ValueError, UnicodeDecodeError) as e:
                 last = FetchError(200, f"bad JSON: {e}")
         else:
